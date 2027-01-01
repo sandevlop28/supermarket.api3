@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from app.api.sales import router as sales_router
 
 from app.api.auth import router as auth_router
 from app.api.categories import router as category_router
@@ -11,6 +12,7 @@ app = FastAPI(
 )
 
 
+app.include_router(sales_router, prefix='/api')
 app.include_router(auth_router, prefix="/api")
 app.include_router(category_router, prefix="/api")
 app.include_router(product_router, prefix="/api")
